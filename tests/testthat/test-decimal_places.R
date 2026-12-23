@@ -1,0 +1,20 @@
+test_that(".DecimalPlaces handles whole numbers with floating-point noise", {
+  expect_equal(.DecimalPlaces(0), 0L)
+  expect_equal(.DecimalPlaces(11), 0L)
+  expect_equal(.DecimalPlaces(11L), 0L)
+  expect_equal(.DecimalPlaces(11 - 1e-15), 0L)
+  expect_equal(.DecimalPlaces(11 + 1e-15), 0L)
+  expect_equal(.DecimalPlaces(0.3 / 0.1), 0L)
+  expect_equal(.DecimalPlaces(1.1 / 0.1), 0L)
+})
+
+test_that(".DecimalPlaces counts decimal places including small values", {
+  expect_equal(.DecimalPlaces(0.1), 1L)
+  expect_equal(.DecimalPlaces(0.1 + 0.2), 1L)
+  expect_equal(.DecimalPlaces(0.05), 2L)
+  expect_equal(.DecimalPlaces(-1.25), 2L)
+  expect_equal(.DecimalPlaces(1e-5), 5L)
+  expect_equal(.DecimalPlaces(1.23e-5), 7L)
+  expect_equal(.DecimalPlaces(100000), 0L)
+  expect_equal(.DecimalPlaces(100000.5), 1L)
+})

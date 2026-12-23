@@ -9,13 +9,15 @@
 
 #get number of decimal places
 .DecimalPlaces <- function(x) {
-  if ((x %% 1) != 0) {
-    nchar(strsplit(sub('0+$', '', 
-                       as.character(x)),
-                   ".", fixed = TRUE)[[1]][[2]])
-  } else {
-    return(0)
+  if (length(x) != 1L || !is.numeric(x) || !is.finite(x)) {
+    stop("'x' must be a single finite numeric value")
   }
+  s <- format(x, digits = 15, scientific = FALSE, trim = TRUE, decimal.mark = ".")
+  if (!grepl(".", s, fixed = TRUE)) {
+    return(0L)
+  }
+  dec <- sub("0+$", "", strsplit(s, ".", fixed = TRUE)[[1L]][[2L]])
+  nchar(dec)
 }
 
 
